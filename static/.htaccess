@@ -1,0 +1,65 @@
+# Moarbes LLP website — Apache settings for IONOS (1&1) hosting.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+AddType text/vcard .vcf
+AddType font/woff2 .woff2
+
+RewriteEngine On
+
+# 1. Always use https, and moarbes.com without "www".
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.moarbes\.com$ [NC]
+RewriteRule ^ https://moarbes.com%{REQUEST_URI} [L,R=301]
+
+# 2. Addresses from the old website, sent to the matching new page (keeps Google rankings and old links working).
+RewriteRule ^professionals/(charbel-moarbes|rick-graf|geoffrey-mason|alexander-mcclain|scott-krygier|caline-mouawad|caroline-moarbes|marc-el-achkar)/?$ /$1 [L,R=301,NC]
+RewriteRule ^professionals/djurdja-laz /djurdja-lazic [L,R=301,NC]
+RewriteRule ^professionals/.+ /professionals [L,R=301,NC]
+RewriteRule ^news/rick-graf-joins /news-rick-graf-joins-moarbes [L,R=301,NC]
+RewriteRule ^news/scott-krygier-joins /scott-krygier [L,R=301,NC]
+RewriteRule ^news/alexander-mcclain-joins /alexander-mcclain [L,R=301,NC]
+RewriteRule ^(newsPage|news|Publications|pub|blog)(/.*)?$ /briefing [L,R=301,NC]
+RewriteRule ^events(/.*)?$ /activity [L,R=301,NC]
+RewriteRule ^contact/?$ /#contact [L,R=301,NE,NC]
+RewriteRule ^(firm-overview|our-history|lawyer-development|diversity|social-responsibility|pro-bono)/?$ /#firm [L,R=301,NE,NC]
+RewriteRule ^(beirut-office|paris-office|washington-dc-office)/?$ /#contact [L,R=301,NE,NC]
+RewriteRule ^(banking|capital-markets|commercial-litigation|corporate-governance|finance|insurance|intellectual-property-and-technology-litigation|international-arbitration|international-trade|litigation|mergers-and-acquisitions|project-development-and-finance|public-and-governmental-affairs|public-international-law|real-estate|structured-finance)/?$ /#needs [L,R=301,NE,NC]
+RewriteRule ^(fr|es|de|zh-hans)(/.*)?$ / [L,R=301,NC]
+RewriteRule ^(node|user)(/.*)?$ / [L,R=301,NC]
+
+# 3. Clean addresses: /charbel-moarbes serves charbel-moarbes.html, and /charbel-moarbes.html redirects to /charbel-moarbes.
+RewriteCond %{THE_REQUEST} \s/+(.*?/)?index\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+RewriteCond %{THE_REQUEST} \s/+([^?\s]+?)\.html[\s?] [NC]
+RewriteRule ^ /%1 [L,R=301]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# 4. Keep search engines out of any preview address (for example preview.moarbes.com).
+#    Only moarbes.com itself can appear in Google, so nothing needs changing on launch day.
+<IfModule mod_headers.c>
+  <If "%{HTTP_HOST} != 'moarbes.com'">
+    Header always set X-Robots-Tag "noindex, nofollow"
+  </If>
+</IfModule>
+
+# 5. Security and caching.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  <FilesMatch "\.(woff2|jpg|png|svg)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+</IfModule>
+<Files ~ "^(README|CHECKLIST|\.moarbes-deployed\.txt)">
+  Require all denied
+</Files>

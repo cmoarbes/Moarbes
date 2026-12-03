@@ -1,0 +1,53 @@
+name: Build and deploy to IONOS
+
+# On every change to main: builds the site from pages/, checks every link,
+# then uploads the changed files to the IONOS folder named in SITE_PATH.
+# Until moarbes.com is switched to that folder, it is served only on the
+# preview address (for example preview.moarbes.com), which Google does not index.
+# Without the SFTP secrets, it builds and checks but uploads nothing.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full:
+        description: '1 = send every file, not only those that changed'
+        default: ''
+
+concurrency:
+  group: deploy-ionos
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build
+        run: npm run build
+      - name: Check links
+        run: npm run check
+      - name: Keep a copy of the build
+        uses: actions/upload-artifact@v4
+        with:
+          name: moarbes-website
+          path: dist/
+          include-hidden-files: true
+      - name: Upload to IONOS
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SITE_PATH: ${{ secrets.SITE_PATH }}
+          FULL: ${{ inputs.full }}
+        run: |
+          if [ -z "$SFTP_HOST" ] || [ -z "$SITE_PATH" ]; then
+            echo "SFTP secrets not set yet: built and checked, nothing uploaded."
+            exit 0
+          fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          bash ops/deploy-upload.sh

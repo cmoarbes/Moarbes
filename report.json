@@ -1,0 +1,43 @@
+{
+ "deadLinks": {
+  "index.html": [
+   "moarbes."
+  ],
+  "index-globe.html": [
+   "moarbes."
+  ],
+  "geoffrey-mason.html": [
+   "Presentation · DRI Intellectual Property, September 2008 Observations from Hatch-Waxman litigation Read →"
+  ]
+ },
+ "placeholders": {
+  "djurdja-lazic.html": [
+   "[Years]",
+   "[Representative matters]",
+   "[To add, as far as confidentiality allows]"
+  ],
+  "rick-graf.html": [
+   "[email]",
+   "[To add]"
+  ],
+  "caline-mouawad.html": [
+   "[Years]"
+  ],
+  "caroline-moarbes.html": [
+   "[Short paragraph on her practice and clients to add.]",
+   "[Representative matters to add, as far as confidentiality allows]",
+   "[Arabic, French to confirm]"
+  ],
+  "marc-el-achkar.html": [
+   "[To confirm]"
+  ],
+  "legal.html": [
+   "[legal form, place and number of registration]",
+   "[Name, title]",
+   "[Hosting provider, address, telephone]",
+   "[Retention period]",
+   "[privacy contact email]",
+   "[If analytics are added: they run only with your consent, given through the cookie banner.]"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "moarbes-website",
+  "private": true,
+  "description": "Moarbes LLP website (moarbes.com): static pages built from the design canvas",
+  "scripts": {
+    "build": "node build.js",
+    "check": "python3 tools/check.py"
+  },
+  "engines": { "node": ">=18" }
+}

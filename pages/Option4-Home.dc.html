@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Moarbes LLP, attorneys at law since 1946. One firm to set up, negotiate and resolve: companies, transactions, arbitration and litigation, from Washington, D.C., Paris and Beirut.">
+<title>Moarbes LLP — Homepage (Option 4)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0A0A0A;text-decoration:none}a:hover{opacity:.75}
+.m-only{display:none}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 10px transparent}}
+.live-dot{animation:livepulse 2s infinite}
+@media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+@media (max-width: 960px){.d-only{display:none !important}.m-only{display:flex !important}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, sans-serif; color: #0A0A0A; background: #FFFFFF; font-size: 17px; line-height: 1.6">
+
+<!-- HEADER -->
+<header style="position: relative; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EAEAEA">
+<div style="max-width: 1400px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="#top" aria-label="Moarbes LLP — Home" style="display: block; line-height: 1; min-width: 0; flex: 0 1 auto; text-decoration: none"><span style="font-family: 'DM Sans', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 36px); letter-spacing: -0.04em; line-height: 1; color: #0A0A0A; white-space: nowrap">moarbes.</span></a>
+<nav aria-label="Main" class="d-only" style="display: flex; align-items: center; gap: 4px">
+<sc-for list="{{topItems}}" as="t" hint-placeholder-count="6">
+<sc-if value="{{t.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{t.href}}" style="{{t.linkStyle}}">{{t.label}}</a></sc-if><sc-if value="{{t.isMenu}}" hint-placeholder-val="{{ true }}"><button aria-expanded="{{t.expanded}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-if>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px; flex: 0 0 auto">
+<span class="d-only" style="display: flex; gap: 14px; margin-right: 8px; font-size: 13px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></span>
+<button aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="#contact" class="d-only" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; margin-left: 6px; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<button class="m-only" aria-label="Menu" aria-expanded="{{mobileExpanded}}" onClick="{{toggleMobile}}" style="width: 44px; height: 44px; border: 0; background: transparent; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+
+<!-- MEGA PANEL (desktop) -->
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+<div class="d-only" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #EAEAEA; box-shadow: 0 24px 40px rgba(10, 10, 10, 0.06)">
+<div style="max-width: 1400px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 56px) 44px clamp(20px, 4vw, 56px); display: flex; gap: 64px; align-items: flex-start">
+<div style="flex: 0 0 280px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">{{panelTitle}}<span style="color: {{accent}}">.</span></span>
+<span style="font-size: 17px; color: #4A4A4A">{{panelLine}}</span>
+<a href="{{panelAllHref}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">{{panelAll}} →</a>
+</div>
+<div style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px">
+<sc-for list="{{panelItems}}" as="i" hint-placeholder-count="6">
+<a href="{{i.href}}" style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; font-size: 17px; font-weight: 500">{{i.label}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- MOBILE MENU -->
+<sc-if value="{{mobileOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main (mobile)" class="m-only" style="flex-direction: column; padding: 0 clamp(20px, 4vw, 56px) 20px clamp(20px, 4vw, 56px); background: #FFFFFF">
+<sc-for list="{{mobileGroups}}" as="g" hint-placeholder-count="6">
+<a href="{{g.href}}" style="padding: 14px 0; border-top: 1px solid #EAEAEA; font-size: 20px; font-weight: 600">{{g.label}}</a>
+</sc-for>
+<a href="#contact" style="display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 8px 0 16px 0; background: #0A0A0A; color: #FFFFFF; font-size: 16px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<div style="display: flex; gap: 20px; padding: 16px 0 0 0; border-top: 1px solid #EAEAEA; font-size: 15px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></div>
+</nav>
+</sc-if>
+</header>
+
+<!-- HERO -->
+<section id="top" aria-labelledby="hero-h" style="background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(72px, 11vw, 160px) clamp(20px, 4vw, 56px) clamp(64px, 9vw, 128px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: clamp(28px, 3vw, 40px)">
+<h1 id="hero-h" style="margin: 0; font-size: clamp(48px, 9vw, 132px); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em">Set up<span style="color: {{accent}}">.</span><br>Negotiate<span style="color: {{accent}}">.</span><br>Resolve<span style="color: {{accent}}">.</span></h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<p style="margin: 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.4; color: #4A4A4A">One firm, start to finish. Since 1946.</p>
+<a href="#contact" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; background: #0A0A0A; color: #FFFFFF; font-size: 16px; font-weight: 600; border-radius: 999px">Talk to us <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</section>
+
+<!-- LIVE TICKER -->
+<section id="feed" aria-label="Live from our team" style="background: #0A0A0A; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 22px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; flex: 0 0 auto"><span class="live-dot" aria-hidden="true" style="display: block; width: 9px; height: 9px; border-radius: 999px; background: {{accent}}; color: {{accent}}"></span>Live</span>
+<p aria-live="polite" style="flex: 1 1 360px; min-width: 0; margin: 0; font-size: 17px; line-height: 1.45"><span style="font-weight: 600">{{item.text}}</span> <span style="color: rgba(255, 255, 255, 0.6)">{{item.team}} · {{item.ago}}</span></p>
+<span style="display: flex; align-items: center; gap: 8px; flex: 0 0 auto">
+<button onClick="{{togglePause}}" aria-pressed="{{pausedAria}}" aria-label="{{pauseLabel}}" style="width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">{{pauseIcon}}</button>
+<a href="Activity.dc.html" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 6px; font-size: 15px; font-weight: 600; color: #FFFFFF">All activity →</a>
+</span>
+</div>
+</section>
+
+<!-- SET UP · NEGOTIATE · RESOLVE -->
+<section id="needs" aria-label="What we do" style="background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 40px">
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="3">
+<a href="#contact" style="display: flex; flex-direction: column; gap: 14px; padding: 28px 0 36px 0; border-top: 2px solid #0A0A0A; color: #0A0A0A">
+<span style="font-size: 14px; font-weight: 700; color: {{accent}}">{{n.num}}</span>
+<span style="font-size: clamp(32px, 3vw, 42px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">{{n.title}}</span>
+<span style="font-size: 17px; line-height: 1.5; color: #4A4A4A">{{n.line}}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<!-- HERITAGE + WHO WE ACT FOR -->
+<section aria-label="Our firm" style="background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B6B6B">Our firm</span>
+<h2 style="margin: 0; font-weight: 700; letter-spacing: -0.03em; font-size: clamp(44px, 5.4vw, 80px); line-height: 1; color: #0A0A0A">Since 1946<span style="color: {{accent}}">.</span></h2>
+<p style="margin: 0; max-width: 560px; font-size: clamp(19px, 1.7vw, 22px); line-height: 1.5; color: #4A4A4A">Founded in Beirut.<br>Grown in Washington, D.C. since 2011.<br>Thriving in Paris.</p>
+<a href="#top" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600; color: #0A0A0A; text-decoration: underline; text-underline-offset: 4px">Our history</a>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B6B6B">Who we act for</h2>
+<ul style="margin: 0; padding: 0; list-style: none; color: #0A0A0A; border-bottom: 1px solid #E4E4E7"><li style="padding: 14px 0; border-top: 1px solid #E4E4E7; font-size: 19px; font-weight: 600">Fortune 500 companies</li><li style="padding: 14px 0; border-top: 1px solid #E4E4E7; font-size: 19px; font-weight: 600">Banks and insurers</li><li style="padding: 14px 0; border-top: 1px solid #E4E4E7; font-size: 19px; font-weight: 600">Governments and state-owned entities</li><li style="padding: 14px 0; border-top: 1px solid #E4E4E7; font-size: 19px; font-weight: 600">Investors and funds</li><li style="padding: 14px 0; border-top: 1px solid #E4E4E7; font-size: 19px; font-weight: 600">Founders and start-ups</li></ul>
+</div>
+</div>
+</section>
+
+<!-- DESKS -->
+<section id="desks" aria-labelledby="desks-h" style="background: #F4F4F5">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 36px">
+<h2 id="desks-h" style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em">Desks for your market<span style="color: {{accent}}">.</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{desks}}" as="d" hint-placeholder-count="2">
+<a href="{{d.href}}" lang="{{d.lang}}" dir="{{d.dir}}" style="display: flex; flex-direction: column; gap: 12px; min-height: 200px; padding: 32px; background: #FFFFFF; color: #0A0A0A; border-radius: 4px">
+<span style="font-size: 14px; font-weight: 600; color: #6B6B6B">{{d.native}}</span>
+<span style="font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em">{{d.title}}</span>
+<span style="margin-top: auto; font-size: 15px; font-weight: 600">{{d.cta}}</span>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" style="background: #0A0A0A; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 56px) 36px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<span style="font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">Let's talk<span style="color: {{accent}}">.</span></span>
+<form style="flex: 0 1 480px; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="o4-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address for alerts</label>
+<input id="o4-email" type="email" placeholder="Email for alerts" style="flex: 1 1 220px; min-height: 52px; padding: 0 22px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; background: transparent; font: inherit; color: #FFFFFF">
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font: inherit; font-weight: 600; cursor: pointer">Sign up</button>
+</form>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px">
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Washington, D.C.</span>1717 K St NW, Suite 954<br>Washington, D.C. 20006<br>+1 202 640 4440<br>DC@moarbes.com</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Paris</span>18 rue de Tilsitt, next to the Arc de Triomphe<br>75017 Paris<br>+33 1 81 70 62 00<br>Member of R&amp;M Arbitration Network</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Beirut</span>Aramouni Street, Tager Bldg., 2nd Floor<br>Achrafieh, Beirut, Lebanon<br>+961 1 33 11 66 · Fax +961 1 33 71 11<br>Beirut@moarbes.com</address>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 16px; font-weight: 500">
+<sc-for list="{{footerLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: #FFFFFF">{{l.label}}</a>
+</sc-for>
+</nav>
+<nav aria-label="Firm" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: -28px; font-size: 15px">
+<sc-for list="{{firmLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: rgba(255, 255, 255, 0.6)">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+<span>© 2026 Moarbes LLP · Attorney advertising</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Legal.dc.html#notice" style="color: rgba(255, 255, 255, 0.6)">Legal notice</a><a href="Legal.dc.html#privacy" style="color: rgba(255, 255, 255, 0.6)">Privacy &amp; cookies</a><a href="Legal.dc.html#advertising" style="color: rgba(255, 255, 255, 0.6)">Attorney advertising</a><a href="#top" style="color: rgba(255, 255, 255, 0.6)">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E4402C","options":["#E4402C","#0B8F6A","#5B3DF5","#0A0A0A"],"section":"Colour"},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { panel: '', mobile: false, paused: false, tick: 0 };
+}
+componentDidMount() {
+this.timer = setInterval(() => { if (!this.state.paused) this.setState((s) => ({ tick: s.tick + 1 })); }, 5000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const st = this.state;
+const accent = this.props.accent ?? '#E4402C';
+
+const menu = [
+{ key: 'setup', label: 'Set up', href: '#needs', line: 'Start operating on solid ground.', all: 'Talk to the team', items: ['Company formation', 'Corporate governance', 'Banking', 'Insurance', 'Real estate', 'Public & governmental affairs', 'Life sciences & regulatory'].map((l) => ({ label: l, href: '#needs' })) },
+{ key: 'negotiate', label: 'Negotiate', href: '#needs', line: 'Close the deals that grow the business.', all: 'Talk to the team', items: ['Mergers & acquisitions', 'Venture capital & private equity', 'Capital markets', 'Finance', 'Project development & finance', 'International trade'].map((l) => ({ label: l, href: '#needs' })) },
+{ key: 'resolve', label: 'Resolve', href: '#needs', line: 'Protect your interests when things go wrong.', all: 'Talk to the team', items: ['Mediation', 'International arbitration', 'Commercial litigation', 'Litigation', 'IP & technology litigation', 'Public international law'].map((l) => ({ label: l, href: '#needs' })) },
+{ key: 'people', label: 'People', href: 'Professionals.dc.html', line: '', all: '', items: [] },
+{ key: 'insights', label: 'Insights', href: 'Briefing.dc.html', line: 'What our team is doing and thinking.', all: 'All insights', items: [{ label: 'Briefing', href: 'Briefing.dc.html' }, { label: 'Activity', href: 'Activity.dc.html' }, { label: 'Firm news', href: 'Article.dc.html' }] }
+];
+const topItems = menu.map((m) => {
+const on = st.panel === m.key;
+return {
+label: m.label, expanded: on ? 'true' : 'false',
+isLink: m.items.length === 0, isMenu: m.items.length > 0, href: m.href,
+pick: () => this.setState({ panel: on ? '' : m.key }),
+linkStyle: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 2px solid transparent; box-sizing: border-box; font-size: 15px; font-weight: 600; color: #0A0A0A',
+style: 'min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (on ? accent : 'transparent') + '; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #0A0A0A; cursor: pointer'
+};
+});
+const open = menu.find((m) => m.key === st.panel);
+
+// Live ticker (sample entries; the real site would pull these from the firm's CMS / LinkedIn)
+const pool = [
+{ team: 'Charbel Moarbes', text: 'Upcoming: panellist in a free Arbi-Tricks webinar on the independence, disclosure and trust of an ethical arbitrator.', ago: '11 December 2026' },
+{ team: 'Charbel Moarbes', text: 'Third year running at the SCCA International Arabic Moot training programme, on arbitral awards and the New York Convention.', ago: 'November 2026' },
+{ team: 'Charbel Moarbes', text: 'Listed in Who\u2019s Who Legal: Arbitration for 2026.', ago: '2026' },
+{ team: 'Djurdja Lazić', text: 'Arbi-Tricks webinar for Vis Moot students, with Louise Barrington, founder of the Vis East Moot.', ago: 'October 2026' },
+{ team: 'Djurdja Lazić', text: 'Spoke in Zagreb on teaching mediation from the first year of law school, at the New Steps in Mediation conference.', ago: 'October 2026' },
+{ team: 'Djurdja Lazić', text: 'Webinar on applying project management principles to arbitration practice, with ArbitralWomen.', ago: 'September 2026' },
+{ team: 'Charbel Moarbes', text: 'Moderated a live comparison of the Beirut (LAMC) and Cairo (CRCICA) arbitration centres.', ago: 'June 2026' },
+{ team: 'Djurdja Lazić', text: 'At the OECD Conference on Investment Treaties in Paris: why treaty modernisation is overdue.', ago: 'April 2026' },
+{ team: 'Djurdja Lazić', text: 'Webinar with Rekha Rangachari on building a dispute resolution career in the USA.', ago: 'March 2026' },
+{ team: 'Djurdja Lazić', text: 'Analysis: a record year at the Cairo centre (CRCICA) shows business turning to mediation.', ago: 'March 2026' },
+{ team: 'Charbel Moarbes', text: 'Analysis: a U.S. court enforces $14M in awards assigned just before sanctions.', ago: 'February 2026' },
+{ team: 'Djurdja Lazić', text: 'Analysis: lawyers acting as mediators, and how to stay clear about the role.', ago: 'February 2026' },
+{ team: 'Charbel Moarbes', text: 'Lecture on the New York Convention for 400+ students from across the Arab world, SCCA.', ago: '2025' },
+{ team: 'Djurdja Lazić', text: 'Analysis: Western Balkans trade reached €84B in 2024, and what it means for cross-border deals.', ago: '2025' },
+{ team: 'Djurdja Lazić', text: 'At London Arbitration Week: the GAR advocacy workshop and sessions on sanctions and arbitration costs.', ago: 'December 2025' },
+{ team: 'Djurdja Lazić', text: 'Speaker with ArbitralWomen co-founder Mirèze Philippe on building a career in arbitration (Arbi-Tricks and International Arbitration Forum).', ago: 'November 2025' },
+{ team: 'Charbel Moarbes', text: 'Talk on arbitrating disputes in the Middle East, American University Washington College of Law.', ago: 'October 2025' },
+{ team: 'Charbel Moarbes', text: 'Analysis: the Beirut Bar now lets lawyers form true law firms.', ago: '2025' }
+];
+const item = pool[st.tick % pool.length];
+
+const needs = [
+{ num: '01', title: 'Set up', line: 'Companies, governance, people.' },
+{ num: '02', title: 'Negotiate', line: 'Contracts, deals, financing.' },
+{ num: '03', title: 'Resolve', line: 'Mediation, arbitration, litigation.' }
+];
+
+const desks = [
+{ native: 'Western Balkans Desk', lang: 'en', dir: 'ltr', href: 'Desk.dc.html', title: 'Into the American market, with advice in your language.', cta: 'Western Balkans Desk →' },
+{ native: 'Middle East & North Africa', lang: 'en', dir: 'ltr', href: '#contact', title: 'From incorporation to dispute resolution, across the region.', cta: 'Talk to our Beirut team →' }
+];
+
+const footerLinks = menu.map((m) => ({ label: m.label, href: m.href })).concat([{ label: 'Talk to us', href: '#contact' }]);
+const firmLinks = ['Our firm', 'History since 1946', 'Beirut', 'Paris', 'Washington, D.C.'].map((l) => ({ label: l, href: '#top' }));
+
+return {
+accent,
+topItems, panelOpen: !!open, panelTitle: open ? open.label : '', panelLine: open ? open.line : '', panelAll: open ? open.all : '', panelAllHref: open ? (open.all === 'Talk to the team' ? '#contact' : open.href) : '#top', panelItems: open ? open.items : [],
+mobileOpen: !!st.mobile, mobileExpanded: st.mobile ? 'true' : 'false', toggleMobile: () => this.setState((s) => ({ mobile: !s.mobile })), mobileGroups: menu,
+item, togglePause: () => this.setState((s) => ({ paused: !s.paused })), pausedAria: st.paused ? 'true' : 'false', pauseLabel: st.paused ? 'Resume live feed' : 'Pause live feed', pauseIcon: st.paused ? '▶' : '❚❚',
+needs, desks, footerLinks, firmLinks
+};
+}
+}
+</script>
+</body>
+</html>

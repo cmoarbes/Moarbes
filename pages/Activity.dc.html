@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moarbes LLP — Activity</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#0A0A0A;text-decoration:none}a:hover{opacity:.75}
+.m-only{display:none}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 10px transparent}}
+.live-dot{animation:livepulse 2s infinite}
+@media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+@media (max-width: 960px){.d-only{display:none !important}.m-only{display:flex !important}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, sans-serif; color: #0A0A0A; background: #FFFFFF; font-size: 17px; line-height: 1.6">
+
+<!-- HEADER -->
+<header style="position: relative; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EAEAEA">
+<div style="max-width: 1400px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Option4-Home.dc.html" aria-label="Moarbes LLP — Home" style="display: block; line-height: 1; min-width: 0; flex: 0 1 auto; text-decoration: none"><span style="font-family: 'DM Sans', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 36px); letter-spacing: -0.04em; line-height: 1; color: #0A0A0A; white-space: nowrap">moarbes.</span></a>
+<nav aria-label="Main" class="d-only" style="display: flex; align-items: center; gap: 4px">
+<sc-for list="{{topItems}}" as="t" hint-placeholder-count="6">
+<sc-if value="{{t.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{t.href}}" style="{{t.linkStyle}}">{{t.label}}</a></sc-if><sc-if value="{{t.isMenu}}" hint-placeholder-val="{{ true }}"><button aria-expanded="{{t.expanded}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-if>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px; flex: 0 0 auto">
+<span class="d-only" style="display: flex; gap: 14px; margin-right: 8px; font-size: 13px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></span>
+<button aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="#contact" class="d-only" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; margin-left: 6px; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<button class="m-only" aria-label="Menu" aria-expanded="{{mobileExpanded}}" onClick="{{toggleMobile}}" style="width: 44px; height: 44px; border: 0; background: transparent; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+
+<!-- MEGA PANEL (desktop) -->
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+<div class="d-only" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #EAEAEA; box-shadow: 0 24px 40px rgba(10, 10, 10, 0.06)">
+<div style="max-width: 1400px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 56px) 44px clamp(20px, 4vw, 56px); display: flex; gap: 64px; align-items: flex-start">
+<div style="flex: 0 0 280px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">{{panelTitle}}<span style="color: {{accent}}">.</span></span>
+<span style="font-size: 17px; color: #4A4A4A">{{panelLine}}</span>
+<a href="{{panelAllHref}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">{{panelAll}} →</a>
+</div>
+<div style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px">
+<sc-for list="{{panelItems}}" as="i" hint-placeholder-count="6">
+<a href="{{i.href}}" style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; font-size: 17px; font-weight: 500">{{i.label}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- MOBILE MENU -->
+<sc-if value="{{mobileOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main (mobile)" class="m-only" style="flex-direction: column; padding: 0 clamp(20px, 4vw, 56px) 20px clamp(20px, 4vw, 56px); background: #FFFFFF">
+<sc-for list="{{mobileGroups}}" as="g" hint-placeholder-count="6">
+<a href="{{g.href}}" style="padding: 14px 0; border-top: 1px solid #EAEAEA; font-size: 20px; font-weight: 600">{{g.label}}</a>
+</sc-for>
+<a href="#contact" style="display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 8px 0 16px 0; background: #0A0A0A; color: #FFFFFF; font-size: 16px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<div style="display: flex; gap: 20px; padding: 16px 0 0 0; border-top: 1px solid #EAEAEA; font-size: 15px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></div>
+</nav>
+</sc-if>
+</header>
+
+<section id="top" style="background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(40px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 48px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 18px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: #6B6B6B"><a href="Option4-Home.dc.html" style="color: #6B6B6B">Home</a><span aria-hidden="true">/</span><a href="Briefing.dc.html" style="color: #6B6B6B">Insights</a><span aria-hidden="true">/</span><span style="color: #0A0A0A">Activity</span></nav>
+<h1 style="margin: 0; font-size: clamp(44px, 6vw, 84px); font-weight: 700; line-height: 1; letter-spacing: -0.04em">Activity<span style="color: {{accent}}">.</span></h1>
+<p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.5; color: #4A4A4A">Talks, webinars, analysis and news from our lawyers.</p>
+</div>
+</section>
+<section id="feed" aria-label="Activity" style="background: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) clamp(64px, 8vw, 104px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: -0.03em">2026</h2><ol style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0A"><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">11 December 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Upcoming: panellist in a free Arbi-Tricks webinar on the independence, disclosure and trust of an ethical arbitrator, with Prof. Emilia Onyema and Dr. Aline Tanielian Fadel. Online, 14:30–15:00 GMT.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">November 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Third year running at the training programme of the SCCA International Arabic Moot, on arbitral awards and the New York Convention.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">October 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Arbi-Tricks webinar for Vis Moot students, with Louise Barrington, founder of the Vis East Moot.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">October 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Spoke in Zagreb on teaching mediation from the first year of law school, at the New Steps in Mediation conference.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">September 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Webinar on applying project management principles to arbitration practice, with ArbitralWomen.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">June 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Moderated a live comparison of the Beirut (LAMC) and Cairo (CRCICA) arbitration centres.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">April 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Modernising investment treaties: notes from the OECD Conference on Investment Treaties in Paris.</span><a href="Briefing.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">March 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Webinar with Rekha Rangachari on building a dispute resolution career in the USA.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">March 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Record year at CRCICA: the real story is the shift to mediation.</span><a href="Briefing.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">February 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">The $14 million arbitration awards assigned for $20,000: a sanctions workaround?</span><a href="Analysis-Sanctions.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">February 2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Lawyers as mediators: an ethical tug of war.</span><a href="Briefing.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">2026</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Recognition</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Listed in Who’s Who Legal: Arbitration for 2026.</span></div></li></ol></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><h2 style="margin: 0; font-size: clamp(28px, 3vw, 40px); font-weight: 700; letter-spacing: -0.03em">2025</h2><ol style="margin: 0; padding: 0; list-style: none; border-top: 2px solid #0A0A0A"><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">December 2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">At London Arbitration Week: the GAR advocacy workshop and sessions on sanctions and arbitration costs.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">November 2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Speaker with ArbitralWomen co-founder Mirèze Philippe on building a career in arbitration (Arbi-Tricks and International Arbitration Forum).</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">October 2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Talk on arbitrating disputes in the Middle East, American University Washington College of Law.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Event</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Lecture on the New York Convention and post-award enforcement for 400+ students from across the Arab world, SCCA.</span></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Western Balkans trade: why lawyers should care.</span><a href="Briefing.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li><li style="display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-bottom: 1px solid #E4E4E7"><div style="flex: 0 0 220px; display: flex; gap: 14px; align-items: baseline"><span style="font-size: 15px; color: #4A4A4A">2025</span><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Analysis</span></div><div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 18px; font-weight: 600; line-height: 1.45">Lebanon’s lawyers can now form true law firms.</span><a href="Analysis-LawFirms.dc.html" style="align-self: flex-start; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">Read →</a></div></li></ol></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" style="background: #0A0A0A; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 56px) 36px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<span style="font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">Let's talk<span style="color: {{accent}}">.</span></span>
+<form style="flex: 0 1 480px; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="o4-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address for alerts</label>
+<input id="o4-email" type="email" placeholder="Email for alerts" style="flex: 1 1 220px; min-height: 52px; padding: 0 22px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; background: transparent; font: inherit; color: #FFFFFF">
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font: inherit; font-weight: 600; cursor: pointer">Sign up</button>
+</form>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px">
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Washington, D.C.</span>1717 K St NW, Suite 954<br>Washington, D.C. 20006<br>+1 202 640 4440<br>DC@moarbes.com</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Paris</span>18 rue de Tilsitt, next to the Arc de Triomphe<br>75017 Paris<br>+33 1 81 70 62 00<br>Member of R&amp;M Arbitration Network</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Beirut</span>Aramouni Street, Tager Bldg., 2nd Floor<br>Achrafieh, Beirut, Lebanon<br>+961 1 33 11 66 · Fax +961 1 33 71 11<br>Beirut@moarbes.com</address>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 16px; font-weight: 500">
+<sc-for list="{{footerLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: #FFFFFF">{{l.label}}</a>
+</sc-for>
+</nav>
+<nav aria-label="Firm" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: -28px; font-size: 15px">
+<sc-for list="{{firmLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: rgba(255, 255, 255, 0.6)">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+<span>© 2026 Moarbes LLP · Attorney advertising</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#notice" style="color: rgba(255, 255, 255, 0.6)">Legal notice</a><a href="#privacy" style="color: rgba(255, 255, 255, 0.6)">Privacy &amp; cookies</a><a href="#advertising" style="color: rgba(255, 255, 255, 0.6)">Attorney advertising</a><a href="#top" style="color: rgba(255, 255, 255, 0.6)">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E4402C","options":["#E4402C","#0B8F6A","#5B3DF5","#0A0A0A"],"section":"Colour"},"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { panel: '', mobile: false, paused: false, tick: 0 };
+}
+componentDidMount() {
+this.timer = setInterval(() => { if (!this.state.paused) this.setState((s) => ({ tick: s.tick + 1 })); }, 5000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+}
+renderVals() {
+const st = this.state;
+const accent = this.props.accent ?? '#E4402C';
+
+const menu = [
+{ key: 'setup', label: 'Set up', href: 'Option4-Home.dc.html#needs', line: 'Start operating on solid ground.', all: 'Talk to the team', items: ['Company formation', 'Corporate governance', 'Banking', 'Insurance', 'Real estate', 'Public & governmental affairs', 'Life sciences & regulatory'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'negotiate', label: 'Negotiate', href: 'Option4-Home.dc.html#needs', line: 'Close the deals that grow the business.', all: 'Talk to the team', items: ['Mergers & acquisitions', 'Venture capital & private equity', 'Capital markets', 'Finance', 'Project development & finance', 'International trade'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'resolve', label: 'Resolve', href: 'Option4-Home.dc.html#needs', line: 'Protect your interests when things go wrong.', all: 'Talk to the team', items: ['Mediation', 'International arbitration', 'Commercial litigation', 'Litigation', 'IP & technology litigation', 'Public international law'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'people', label: 'People', href: 'Professionals.dc.html', line: '', all: '', items: [] },
+{ key: 'insights', label: 'Insights', href: 'Briefing.dc.html', line: 'What our team is doing and thinking.', all: 'All insights', items: [{ label: 'Briefing', href: 'Briefing.dc.html' }, { label: 'Activity', href: 'Activity.dc.html' }, { label: 'Firm news', href: 'Article.dc.html' }] }
+];
+const topItems = menu.map((m) => {
+const on = st.panel === m.key;
+return {
+label: m.label, expanded: on ? 'true' : 'false',
+isLink: m.items.length === 0, isMenu: m.items.length > 0, href: m.href,
+pick: () => this.setState({ panel: on ? '' : m.key }),
+linkStyle: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 2px solid transparent; box-sizing: border-box; font-size: 15px; font-weight: 600; color: #0A0A0A',
+style: 'min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (on ? accent : 'transparent') + '; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #0A0A0A; cursor: pointer'
+};
+});
+const open = menu.find((m) => m.key === st.panel);
+
+// Live ticker (sample entries; the real site would pull these from the firm's CMS / LinkedIn)
+const pool = [
+{ team: 'Paris team', text: 'Incorporated a new subsidiary for a software company.', ago: 'just now' },
+{ team: 'Washington team', text: 'Closed a seed round for a founding team.', ago: '14 min ago' },
+{ team: 'Beirut team', text: 'Hearing day in an ICC commercial arbitration.', ago: '38 min ago' },
+{ team: 'Paris team', text: 'Mediation settled a distribution dispute.', ago: '1 h ago' },
+{ team: 'Washington team', text: 'Negotiated a joint venture for two industrial groups.', ago: '2 h ago' }
+];
+const item = pool[st.tick % pool.length];
+
+const needs = [
+{ num: '01', title: 'Set up', line: 'Companies, governance, people.' },
+{ num: '02', title: 'Negotiate', line: 'Contracts, deals, financing.' },
+{ num: '03', title: 'Resolve', line: 'Mediation, arbitration, litigation.' }
+];
+
+const desks = [
+{ native: 'Deutsch', lang: 'de', dir: 'ltr', href: 'Desk.dc.html', title: 'Von der Gründung bis zur Streitbeilegung.', cta: 'German Desk →' },
+{ native: 'BCS', lang: 'hr', dir: 'ltr', href: 'Desk.dc.html', title: 'Od osnivanja do rješavanja sporova.', cta: 'Western Balkans desk →' },
+{ native: 'العربية', lang: 'ar', dir: 'rtl', href: '#contact', title: 'من التأسيس إلى حلّ النزاعات.', cta: 'مكتب الشرق الأوسط وشمال أفريقيا ←' }
+];
+
+const footerLinks = menu.map((m) => ({ label: m.label, href: m.href })).concat([{ label: 'Talk to us', href: '#contact' }]);
+const firmLinks = ['Our firm', 'History since 1946', 'Beirut', 'Paris', 'Washington, D.C.'].map((l) => ({ label: l, href: '#top' }));
+
+return {
+accent,
+topItems, panelOpen: !!open, panelTitle: open ? open.label : '', panelLine: open ? open.line : '', panelAll: open ? open.all : '', panelAllHref: open ? (open.all === 'Talk to the team' ? '#contact' : open.href) : '#top', panelItems: open ? open.items : [],
+mobileOpen: !!st.mobile, mobileExpanded: st.mobile ? 'true' : 'false', toggleMobile: () => this.setState((s) => ({ mobile: !s.mobile })), mobileGroups: menu,
+item, togglePause: () => this.setState((s) => ({ paused: !s.paused })), pausedAria: st.paused ? 'true' : 'false', pauseLabel: st.paused ? 'Resume live feed' : 'Pause live feed', pauseIcon: st.paused ? '▶' : '❚❚',
+needs, desks, footerLinks, firmLinks
+};
+}
+}
+</script>
+</body>
+</html>

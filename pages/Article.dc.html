@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moarbes LLP — News article</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#F4F4F5}
+a{color:#0A0A0A;text-decoration:none}a:hover{color:#E4402C}
+.m-only{display:none}
+@media (max-width: 720px){.d-only{display:none !important}.m-only{display:flex !important}.m-span{grid-column:auto !important}header{border-bottom:1px solid #0A0A0A}header>div{padding-bottom:16px !important}}
+.nv-m{display:none}@media (max-width: 960px){.nv-d{display:none !important}.nv-m{display:flex !important}}
+@keyframes livepulse{0%{box-shadow:0 0 0 0 currentColor}100%{box-shadow:0 0 0 10px transparent}}
+.live-dot{animation:livepulse 2s infinite}
+@media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', 'Noto Sans Arabic', system-ui, sans-serif; color: #0A0A0A; background: #F4F4F5; font-size: 16px; line-height: 1.55">
+
+<!-- HEADER (same as homepage) -->
+<header style="position: relative; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EAEAEA">
+<div style="max-width: 1400px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
+<a href="Option4-Home.dc.html" aria-label="Moarbes LLP — Home" style="display: block; line-height: 1; min-width: 0; flex: 0 1 auto; text-decoration: none"><span style="font-family: 'DM Sans', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 36px); letter-spacing: -0.04em; line-height: 1; color: #0A0A0A; white-space: nowrap">moarbes.</span></a>
+<nav aria-label="Main" class="nv-d" style="display: flex; align-items: center; gap: 4px">
+<sc-for list="{{topItems}}" as="t" hint-placeholder-count="6">
+<sc-if value="{{t.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{t.href}}" style="{{t.linkStyle}}">{{t.label}}</a></sc-if><sc-if value="{{t.isMenu}}" hint-placeholder-val="{{ true }}"><button aria-expanded="{{t.expanded}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-if>
+</sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 6px; flex: 0 0 auto">
+<span class="nv-d" style="display: flex; gap: 14px; margin-right: 8px; font-size: 13px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></span>
+<button aria-label="Search" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<a href="Option4-Home.dc.html#contact" class="nv-d" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; margin-left: 6px; background: #0A0A0A; color: #FFFFFF; font-size: 15px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<button class="nv-m" aria-label="Menu" aria-expanded="{{mobileExpanded}}" onClick="{{toggleMobile}}" style="width: 44px; height: 44px; border: 0; background: transparent; align-items: center; justify-content: center; cursor: pointer; color: #0A0A0A"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</div>
+
+<!-- MEGA PANEL (desktop) -->
+<sc-if value="{{panelOpen}}" hint-placeholder-val="{{ false }}">
+<div class="nv-d" style="position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid #EAEAEA; box-shadow: 0 24px 40px rgba(10, 10, 10, 0.06)">
+<div style="max-width: 1400px; margin: 0 auto; padding: 36px clamp(20px, 4vw, 56px) 44px clamp(20px, 4vw, 56px); display: flex; gap: 64px; align-items: flex-start">
+<div style="flex: 0 0 280px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 40px; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">{{panelTitle}}<span style="color: {{navAccent}}">.</span></span>
+<span style="font-size: 17px; color: #4A4A4A">{{panelLine}}</span>
+<a href="{{panelAllHref}}" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 600">{{panelAll}} →</a>
+</div>
+<div style="flex: 1 1 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px">
+<sc-for list="{{panelItems}}" as="i" hint-placeholder-count="6">
+<a href="{{i.href}}" style="padding: 12px 0; border-bottom: 1px solid #EAEAEA; font-size: 17px; font-weight: 500">{{i.label}}</a>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- MOBILE MENU -->
+<sc-if value="{{mobileOpen}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Main (mobile)" class="nv-m" style="flex-direction: column; padding: 0 clamp(20px, 4vw, 56px) 20px clamp(20px, 4vw, 56px); background: #FFFFFF">
+<sc-for list="{{mobileGroups}}" as="g" hint-placeholder-count="6">
+<a href="{{g.href}}" style="padding: 14px 0; border-top: 1px solid #EAEAEA; font-size: 20px; font-weight: 600">{{g.label}}</a>
+</sc-for>
+<a href="Option4-Home.dc.html#contact" style="display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 8px 0 16px 0; background: #0A0A0A; color: #FFFFFF; font-size: 16px; font-weight: 600; border-radius: 999px">Talk to us</a>
+<div style="display: flex; gap: 20px; padding: 16px 0 0 0; border-top: 1px solid #EAEAEA; font-size: 15px; font-weight: 600"><a href="#top" aria-current="true">EN</a><a href="#top" lang="fr" style="color: #6B6B6B">FR</a><a href="#top" lang="ar" dir="rtl" style="color: #6B6B6B">العربية</a></div>
+</nav>
+</sc-if>
+</header>
+
+<!-- ARTICLE HEAD -->
+<section id="top" style="max-width: 1320px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 40px) 48px clamp(20px, 5vw, 40px); display: flex; flex-direction: column; gap: 28px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: #6B6B6B">
+<a href="Option4-Home.dc.html" style="color: #6B6B6B">Home</a><span aria-hidden="true">/</span><a href="Option4-Home.dc.html" style="color: #6B6B6B">News &amp; Analysis</a><span aria-hidden="true">/</span><span style="color: #0A0A0A; font-weight: 500">Firm News</span>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; background: {{accent}}; color: #FFFFFF; font-size: 12px; font-weight: 600">Firm News</span>
+<span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #0A0A0A; font-size: 12px; font-weight: 600">Venture Capital</span>
+<span style="display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; border: 1px solid #0A0A0A; font-size: 12px; font-weight: 600">Private Equity</span>
+</div>
+<h1 style="margin: 0; font-family: 'DM Sans'; font-weight: 700; font-size: clamp(36px, 7vw, 56px); line-height: 1.05; max-width: 1120px; letter-spacing: -0.03em">Rick Graf joins Moarbes as head of the venture capital and private equity practice</h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-top: 20px; border-top: 1px solid #0A0A0A">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; color: #4A4A4A">
+<span><span style="font-weight: 600; color: #0A0A0A">January 2023</span></span>
+<span>Washington, D.C.</span>
+</div>
+<div style="display: flex; gap: 10px" aria-label="Share">
+<a href="#top" aria-label="Share on LinkedIn" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+<a href="#top" aria-label="Share by email" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="#top" aria-label="Copy link" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid #0A0A0A; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg></a>
+</div>
+</div>
+</section>
+
+<!-- ARTICLE BODY + SIDEBAR -->
+<section style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 40px) 96px clamp(20px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 72px">
+<article style="flex: 999 1 600px; min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 26px; font-size: 18px; line-height: 1.7; color: #27272A">
+<p style="margin: 0; font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; color: #0A0A0A; font-weight: 700; letter-spacing: -0.03em">Rick Graf has joined Moarbes to lead the firm's venture capital and private equity practices, bringing more than three decades of transactional experience for companies, founders and investors.</p>
+<p style="margin: 0">Before joining the firm, Rick handled complex mergers, acquisitions and financings for Fortune 100 companies and private equity clients around the world, including GE Capital, Continental Airlines, Texas Pacific Group, AOL, AOL Latin America and Alloy, Inc.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 1px solid #0A0A0A; border-bottom: 1px solid #E4E4E7; margin: 12px 0">
+<div style="padding: 22px 20px 22px 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'DM Sans'; font-size: 40px; line-height: 1.05; color: {{accent}}; letter-spacing: -0.03em; font-weight: 700">150+</span><span style="font-size: 14px; color: #6B6B6B; line-height: 1.4">venture capital transactions as company counsel</span></div>
+<div style="padding: 22px 20px; border-left: 1px solid #E4E4E7; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'DM Sans'; font-size: 40px; line-height: 1.05; color: {{accent}}; letter-spacing: -0.03em; font-weight: 700">$1.5bn+</span><span style="font-size: 14px; color: #6B6B6B; line-height: 1.4">in total transaction value</span></div>
+<div style="padding: 22px 20px; border-left: 1px solid #E4E4E7; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'DM Sans'; font-size: 40px; line-height: 1.05; color: {{accent}}; letter-spacing: -0.03em; font-weight: 700">30+</span><span style="font-size: 14px; color: #6B6B6B; line-height: 1.4">years of legal practice</span></div>
+</div>
+
+<p style="margin: 0">He has advised start-ups across software and SaaS, analytics, payments, biotech, organic food, e-commerce, remote healthcare and telecommunications.</p>
+<h2 style="margin: 16px 0 0 0; font-family: 'DM Sans'; font-weight: 700; font-size: 28px; line-height: 1.25; color: #0A0A0A; letter-spacing: -0.03em">A general counsel from founding to IPO</h2>
+<p style="margin: 0">Rick's practice centres on early-stage ventures in technology, biotech, energy and food, particularly companies with a triple-bottom-line or socially responsible focus. Having co-founded and served as general counsel to several start-ups and investment funds, he can act as a company's virtual general counsel from formation through to IPO.</p>
+<p style="margin: 0">At large firms he worked on the same kinds of transactions, later concentrating on venture capital deals for both companies and investors, and advised publicly traded technology and e-commerce companies on growth through acquisition.</p>
+
+<h2 style="margin: 16px 0 0 0; font-family: 'DM Sans'; font-weight: 700; font-size: 28px; line-height: 1.25; color: #0A0A0A; letter-spacing: -0.03em">Prior experience</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid #0A0A0A; font-size: 16px; line-height: 1.5">
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">2007–2008</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">CampusU, Inc.</span>, Leesburg, VA · Director and Acting General Counsel</span></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">2002–2007</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">Katten Muchin Rosenman LLP</span>, Washington, D.C. · Partner</span></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">1998–2002</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">Mintz, Levin, Cohn, Ferris, Glovsky and Popeo, P.C.</span>, Washington, D.C. · Partner</span></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">1997–1998</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">SSE Capital, LLC</span>, Silver Spring, MD · Co-Founder, COO and General Counsel</span></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">1986–1997</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">Arnold &amp; Porter LLP</span>, Washington, D.C. · Associate, then Partner from 1992</span></li>
+<li style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 24px; padding: 16px 0; border-bottom: 1px solid #E4E4E7"><span style="font-weight: 600; color: {{accent}}">1984–1986</span><span class="m-span" style="grid-column: span 2"><span style="font-weight: 600; color: #0A0A0A">Breed, Abbott &amp; Morgan</span>, New York, NY · Associate</span></li>
+</ol>
+<p style="margin: 0; font-size: 16px; color: #4A4A4A"><span style="font-weight: 600; color: #0A0A0A">Education</span> · B.A. and M.A., University of Chicago · J.D., Boston College Law School</p>
+</article>
+
+<!-- SIDEBAR -->
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="background: #FFFFFF; border: 1px solid #E4E4E7; border-radius: 4px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<img src="/_blob/f909b650be01daf2014b56c1e72e7c72" alt="Rick Graf" style="filter: grayscale(1); width: 100%; aspect-ratio: 3 / 4; height: auto; object-fit: cover; object-position: center top; border-radius: 4px; display: block">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'DM Sans'; font-size: 28px; line-height: 1.25; font-weight: 700; letter-spacing: -0.03em">Rick Graf</span>
+<span style="font-size: 14px; color: #6B6B6B">Head of Venture Capital &amp; Private Equity · Washington, D.C.</span>
+</div>
+<a href="Profile.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; background: #0A0A0A; color: #F4F4F5; font-size: 14px; font-weight: 600">View profile</a>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid #0A0A0A">Related practices</span>
+<a href="#top" style="padding: 14px 0; border-bottom: 1px solid #E4E4E7; font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Venture Capital</a>
+<a href="#top" style="padding: 14px 0; border-bottom: 1px solid #E4E4E7; font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Mergers &amp; Acquisitions</a>
+<a href="#top" style="padding: 14px 0; border-bottom: 1px solid #E4E4E7; font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Finance</a>
+</div>
+<div style="padding: 24px; border-radius: 4px; background: {{accent}}; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Raising a round or investing in one?</span>
+<a href="#top" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font-size: 14px; font-weight: 600">Speak with our team</a>
+</div>
+</aside>
+</section>
+
+<!-- MORE FROM THE FIRM -->
+<section style="border-top: 1px solid #0A0A0A">
+<div style="max-width: 1320px; margin: 0 auto; padding: 72px clamp(20px, 5vw, 40px) 96px clamp(20px, 5vw, 40px); display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px">
+<h2 style="margin: 0; font-family: 'DM Sans'; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">More firm news</h2>
+<a href="Briefing.dc.html" style="font-size: 14px; font-weight: 600; border-bottom: 1.5px solid #0A0A0A; padding-bottom: 2px">Back to the Briefing</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">
+<a href="https://moarbes.com/news/legal-workshop-termsheets-and-fundraising-speed-accelerator" style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid {{accent}}; color: #0A0A0A">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Events · August 2019</span>
+<span style="font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Legal Workshop on Term Sheets and Fundraising, Beirut</span>
+</a>
+<a href="https://moarbes.com/news/scott-krygier-joins-moarbes-life-sciences-practice" style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid #0A0A0A; color: #0A0A0A">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Firm News · August 2018</span>
+<span style="font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Scott Krygier joins Moarbes' Life Sciences practice</span>
+</a>
+<a href="https://moarbes.com/news/alexander-mcclain-joins-moarbes-head-global-project-finance-practice" style="display: flex; flex-direction: column; gap: 10px; padding-top: 20px; border-top: 2px solid #0A0A0A; color: #0A0A0A">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: {{accent}}">Firm News · February 2015</span>
+<span style="font-family: 'DM Sans'; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.03em">Alexander McClain joins Moarbes as Head of the Global Project Finance Practice</span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- NEWSLETTER (compact) -->
+<section aria-label="Newsletter" style="background: {{accent}}; color: #FFFFFF">
+<div style="max-width: 1320px; margin: 0 auto; padding: 56px clamp(20px, 5vw, 40px); display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'DM Sans'; font-weight: 700; font-size: 40px; line-height: 1.05; letter-spacing: -0.03em">Receive the Briefing.</h2>
+<form style="flex: 0 1 560px; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="art-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
+<input id="art-email" type="email" placeholder="Your email address" style="flex: 1 1 260px; min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FFFFFF; font: inherit; color: #0A0A0A">
+<button type="button" style="min-height: 52px; padding: 0 28px; border-radius: 999px; background: #0A0A0A; color: #FFFFFF; border: 0; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Subscribe</button>
+</form>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact" style="background: #0A0A0A; color: #FFFFFF">
+<div style="max-width: 1400px; margin: 0 auto; padding: clamp(56px, 7vw, 88px) clamp(20px, 4vw, 56px) 36px clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px">
+<span style="font-size: clamp(32px, 4vw, 52px); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em">Let's talk<span style="color: {{navAccent}}">.</span></span>
+<form style="flex: 0 1 480px; display: flex; flex-wrap: wrap; gap: 10px">
+<label for="o4-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address for alerts</label>
+<input id="o4-email" type="email" placeholder="Email for alerts" style="flex: 1 1 220px; min-height: 52px; padding: 0 22px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; background: transparent; font: inherit; color: #FFFFFF">
+<button type="button" style="min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font: inherit; font-weight: 600; cursor: pointer">Sign up</button>
+</form>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 40px">
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Washington, D.C.</span>1717 K St NW, Suite 954<br>Washington, D.C. 20006<br>+1 202 640 4440<br>DC@moarbes.com</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Paris</span>18 rue de Tilsitt, next to the Arc de Triomphe<br>75017 Paris<br>+33 1 81 70 62 00<br>Member of R&amp;M Arbitration Network</address>
+<address style="font-style: normal; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.7)"><span style="font-size: 17px; font-weight: 700; color: #FFFFFF">Beirut</span>Aramouni Street, Tager Bldg., 2nd Floor<br>Achrafieh, Beirut, Lebanon<br>+961 1 33 11 66 · Fax +961 1 33 71 11<br>Beirut@moarbes.com</address>
+</div>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 10px 32px; font-size: 16px; font-weight: 500">
+<sc-for list="{{footerLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: #FFFFFF">{{l.label}}</a>
+</sc-for>
+</nav>
+<nav aria-label="Firm" style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: -28px; font-size: 15px">
+<sc-for list="{{firmLinks}}" as="l" hint-placeholder-count="8">
+<a href="{{l.href}}" style="color: rgba(255, 255, 255, 0.6)">{{l.label}}</a>
+</sc-for>
+</nav>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; color: rgba(255, 255, 255, 0.6)">
+<span>© 2026 Moarbes LLP · Attorney advertising</span>
+<span style="display: flex; flex-wrap: wrap; gap: 24px"><a href="Legal.dc.html#notice" style="color: rgba(255, 255, 255, 0.6)">Legal notice</a><a href="Legal.dc.html#privacy" style="color: rgba(255, 255, 255, 0.6)">Privacy &amp; cookies</a><a href="Legal.dc.html#advertising" style="color: rgba(255, 255, 255, 0.6)">Attorney advertising</a><a href="#top" style="color: rgba(255, 255, 255, 0.6)">LinkedIn</a></span>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#E4402C","options":["#E4402C","#0B8F6A","#5B3DF5","#0A0A0A"]},"$preview":{"width":1440,"height":3100}}'>
+
+function moarbesNav(self) {
+const st = self.state || {};
+const accent = '#E4402C';
+const menu = [
+{ key: 'setup', label: 'Set up', href: 'Option4-Home.dc.html#needs', line: 'Start operating on solid ground.', all: 'Talk to the team', items: ['Company formation', 'Corporate governance', 'Banking', 'Insurance', 'Real estate', 'Public & governmental affairs', 'Life sciences & regulatory'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'negotiate', label: 'Negotiate', href: 'Option4-Home.dc.html#needs', line: 'Close the deals that grow the business.', all: 'Talk to the team', items: ['Mergers & acquisitions', 'Venture capital & private equity', 'Capital markets', 'Finance', 'Project development & finance', 'International trade'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'resolve', label: 'Resolve', href: 'Option4-Home.dc.html#needs', line: 'Protect your interests when things go wrong.', all: 'Talk to the team', items: ['Mediation', 'International arbitration', 'Commercial litigation', 'Litigation', 'IP & technology litigation', 'Public international law'].map((l) => ({ label: l, href: 'Option4-Home.dc.html#needs' })) },
+{ key: 'people', label: 'People', href: 'Professionals.dc.html', line: '', all: '', items: [] },
+{ key: 'insights', label: 'Insights', href: 'Briefing.dc.html', line: 'What our team is doing and thinking.', all: 'All insights', items: [{ label: 'Briefing', href: 'Briefing.dc.html' }, { label: 'Activity', href: 'Activity.dc.html' }, { label: 'Firm news', href: 'Article.dc.html' }] }
+];
+const topItems = menu.map((m) => {
+const on = st.navPanel === m.key;
+return {
+label: m.label, expanded: on ? 'true' : 'false',
+isLink: m.items.length === 0, isMenu: m.items.length > 0, href: m.href,
+pick: () => self.setState({ navPanel: on ? '' : m.key }),
+linkStyle: 'display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-bottom: 2px solid transparent; box-sizing: border-box; font-size: 15px; font-weight: 600; color: #0A0A0A',
+style: 'min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid ' + (on ? accent : 'transparent') + '; background: transparent; font: inherit; font-size: 15px; font-weight: 600; color: #0A0A0A; cursor: pointer'
+};
+});
+const open = menu.find((m) => m.key === st.navPanel);
+const footerLinks = menu.map((m) => ({ label: m.label, href: m.href })).concat([{ label: 'Talk to us', href: 'Option4-Home.dc.html#contact' }]);
+const firmLinks = ['Our firm', 'History since 1946', 'Beirut', 'Paris', 'Washington, D.C.'].map((l) => ({ label: l, href: 'Option4-Home.dc.html' }));
+return {
+navAccent: accent, topItems, panelOpen: !!open, panelTitle: open ? open.label : '', panelLine: open ? open.line : '', panelAll: open ? open.all : '', panelAllHref: open ? (open.all === 'Talk to the team' ? 'Option4-Home.dc.html#contact' : open.href) : '#top', panelItems: open ? open.items : [],
+mobileOpen: !!st.navMobile, mobileExpanded: st.navMobile ? 'true' : 'false', toggleMobile: () => self.setState((s) => ({ navMobile: !s.navMobile })), mobileGroups: menu,
+footerLinks, firmLinks
+};
+}
+class Component extends DCLogic {
+renderVals() { return { ...this._rv(), ...moarbesNav(this) }; }
+constructor(props) {
+super(props);
+this.state = { menu: false };
+}
+_rv() {
+return { accent: this.props.accent ?? '#E4402C', menuOpen: !!this.state.menu, menuExpanded: this.state.menu ? 'true' : 'false', toggleMenu: () => this.setState((st) => ({ menu: !st.menu })) };
+}
+}
+</script>
+</body>
+</html>

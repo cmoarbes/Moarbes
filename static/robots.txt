@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /subscribe.php
+
+Sitemap: https://moarbes.com/sitemap.xml
