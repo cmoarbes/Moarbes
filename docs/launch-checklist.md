@@ -6,7 +6,7 @@ Send the answers to Claude; each one becomes a change to this repository.
 - [ ] Washington, D.C. phone number. The site uses +1 202 640 4440 (from Djurdja's version);
       your letterhead says +1 (202) 640 4355. Which one?
 - [ ] Logo. The site uses the "moarbes." wordmark. Tell me if you pick one of the new options.
-- [ ] Homepage: plain version (current) or the globe version?
+- [x] Homepage: the "Atlas" design (world in light dots behind the headline) — chosen 5 December 2026
 - [ ] Rick Graf's biography names former-firm clients (GE Capital, Continental Airlines,
       Texas Pacific Group, AOL, Alloy). Keep or remove?
 - [ ] Marc El Achkar: is he staying? If not, remove his page.

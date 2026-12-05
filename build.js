@@ -9,7 +9,6 @@ const DOMAIN = 'https://moarbes.com/';
 
 const PAGES = [
   ['Option4-Home', 'index.html', 'Moarbes LLP · Attorneys at law since 1946', 'Moarbes LLP, attorneys at law since 1946. One firm to set up, negotiate and resolve: companies, transactions, arbitration and litigation, from Washington, D.C., Paris and Beirut.'],
-  ['Option4-Home-Globe', 'index-globe.html', 'Moarbes LLP · Attorneys at law since 1946', 'Moarbes LLP, attorneys at law since 1946, in Washington, D.C., Paris and Beirut.', { noindex: true }],
   ['Desk', 'western-balkans-desk.html', 'Western Balkans Desk · Moarbes LLP', 'US legal advice in Bosnian, Croatian and Serbian for companies from Serbia, Croatia, Bosnia and Herzegovina, Montenegro and Slovenia entering the American market.'],
   ['Professionals', 'professionals.html', 'Our people · Moarbes LLP', 'The lawyers of Moarbes LLP in Washington, D.C., Paris and Beirut.'],
   ['Bio-Moarbes', 'charbel-moarbes.html', 'Charbel Moarbes · Moarbes LLP', 'Charbel Moarbes, Managing Partner of Moarbes LLP: counsel and arbitrator in international arbitration and complex corporate disputes. New York, Paris and Beirut bars.'],
