@@ -70,14 +70,18 @@ a{color:#0A0A0A;text-decoration:none}a:hover{opacity:.75}
 </sc-if>
 </header>
 
-<!-- HERO -->
-<section id="top" aria-labelledby="hero-h" style="background: #FFFFFF">
-<div style="max-width: 1400px; margin: 0 auto; padding: clamp(72px, 11vw, 160px) clamp(20px, 4vw, 56px) clamp(64px, 9vw, 128px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; gap: clamp(28px, 3vw, 40px)">
-<h1 id="hero-h" style="margin: 0; font-size: clamp(48px, 9vw, 132px); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em">Set up<span style="color: {{accent}}">.</span><br>Negotiate<span style="color: {{accent}}">.</span><br>Resolve<span style="color: {{accent}}">.</span></h1>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
-<p style="margin: 0; font-size: clamp(19px, 1.8vw, 24px); line-height: 1.4; color: #4A4A4A">One firm, start to finish. Since 1946.</p>
+<!-- HERO: the world in light dots behind the headline; land around each office a shade darker.
+     Two compositions: atlas-wide (computers, tablets held sideways) and atlas-tall (upright tablets, phones). -->
+<section id="top" aria-labelledby="hero-h" style="position: relative; overflow: hidden; background: #FFFFFF; min-height: clamp(620px, calc(100svh - 80px), 960px); display: flex">
+<style>.hero-bg img{object-position:100% 100%}@media (max-aspect-ratio: 1/1){.hero-bg img{object-position:50% 100%}}</style>
+<picture class="hero-bg" aria-hidden="true" style="position: absolute; inset: 0; display: block">
+<source media="(max-aspect-ratio: 1/1)" srcset="assets/hero/atlas-tall.svg">
+<img src="assets/hero/atlas-wide.svg" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block">
+</picture>
+<div style="position: relative; width: 100%; max-width: 1400px; margin: 0 auto; padding: clamp(56px, 9vw, 128px) clamp(20px, 4vw, 56px) clamp(48px, 6vw, 96px) clamp(20px, 4vw, 56px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(24px, 2.6vw, 36px)">
+<h1 id="hero-h" style="margin: 0; font-size: clamp(52px, 8.6vw, 128px); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em">Set up<span style="color: {{accent}}">.</span><br>Negotiate<span style="color: {{accent}}">.</span><br>Resolve<span style="color: {{accent}}">.</span></h1>
+<p style="margin: 0; max-width: 520px; font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; color: #3F3F46">One firm, start to finish. Since 1946.</p>
 <a href="#contact" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; background: #0A0A0A; color: #FFFFFF; font-size: 16px; font-weight: 600; border-radius: 999px">Talk to us <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-</div>
 </div>
 </section>
 
