@@ -26,7 +26,7 @@ RewriteRule ^events(/.*)?$ /activity [L,R=301,NC]
 RewriteRule ^contact/?$ /#contact [L,R=301,NE,NC]
 RewriteRule ^(firm-overview|our-history|lawyer-development|diversity|social-responsibility|pro-bono)/?$ /#firm [L,R=301,NE,NC]
 RewriteRule ^(beirut-office|paris-office|washington-dc-office)/?$ /#contact [L,R=301,NE,NC]
-RewriteRule ^(banking|capital-markets|commercial-litigation|corporate-governance|finance|insurance|intellectual-property-and-technology-litigation|international-arbitration|international-trade|litigation|mergers-and-acquisitions|project-development-and-finance|public-and-governmental-affairs|public-international-law|real-estate|structured-finance)/?$ /#needs [L,R=301,NE,NC]
+RewriteRule ^(banking|capital-markets|commercial-litigation|corporate-governance|finance|insurance|intellectual-property-and-technology-litigation|international-trade|litigation|mergers-and-acquisitions|project-development-and-finance|public-and-governmental-affairs|public-international-law|real-estate|structured-finance)/?$ /#needs [L,R=301,NE,NC]
 RewriteRule ^(fr|es|de|zh-hans)(/.*)?$ / [L,R=301,NC]
 RewriteRule ^(node|user)(/.*)?$ / [L,R=301,NC]
 

@@ -39,7 +39,7 @@ Send the answers to Claude; each one becomes a change to this repository.
       (their LinkedIn button is hidden until then; Charbel's and Djurdja's are in)
 
 ## Pages the old site had that the new one does not (old addresses redirect to the homepage)
-- [ ] One page per practice area (menu items lead to "What we do" on the homepage)
+- [ ] One page per practice area. Done: International arbitration (pilot). To do: sanctions and OFAC; enforcement in Lebanon and the region; U.S. market entry; venture capital and private equity; Lebanese corporate, banking and litigation; cross-border nonprofits; life sciences, IP and FDA
 - [ ] A history / "Our firm" page (the "Our history" button was removed for now)
 - [ ] French and Arabic versions (the language switcher was removed for now)
 - [ ] Careers

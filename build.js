@@ -21,6 +21,7 @@ const PAGES = [
   ['Bio-Mouawad', 'caline-mouawad.html', 'Caline Mouawad · Moarbes LLP', 'Caline Mouawad, Senior Partner and head of the corporate practice at Moarbes LLP in Beirut.'],
   ['Bio-CarolineMoarbes', 'caroline-moarbes.html', 'Caroline Moarbes · Moarbes LLP', 'Caroline Moarbes, Partner at Moarbes LLP in Beirut: banking, finance and litigation.'],
   ['Bio-ElAchkar', 'marc-el-achkar.html', 'Marc El Achkar · Moarbes LLP', 'Marc El Achkar, Associate at Moarbes LLP in Beirut: arbitration, M&A, venture capital and regulatory matters.'],
+  ['Practice-Arbitration', 'international-arbitration.html', 'International arbitration · Moarbes LLP', 'International arbitration counsel and arbitrators for companies, investors and States: ICC, ICSID, LCIA, UNCITRAL, AAA and regional centres. Washington, D.C., Paris and Beirut.'],
   ['Briefing', 'briefing.html', 'Briefing · Moarbes LLP', 'Short notes from the lawyers of Moarbes LLP on arbitration, investment and cross-border business.'],
   ['Analysis-Sanctions', 'briefing-sanctions-award-assignment.html', 'The $14 million awards assigned for $20,000: a sanctions workaround? · Moarbes LLP', 'A U.S. court enforces three arbitral awards assigned by a Russian state-owned company weeks before sanctions. What it says about the public policy exception.'],
   ['Analysis-LawFirms', 'briefing-lebanon-law-firms.html', 'Lebanon’s lawyers can now form true law firms · Moarbes LLP', 'The Beirut Bar Association’s reform of civil professional companies of lawyers, and why it matters.'],
@@ -103,10 +104,15 @@ function pageFixes(s, out, title) {
   s = s.replace(/<a href="#top"([^>]*aria-label="Copy link")/g, `<a href="${url}" data-copy-link$1`);
   return s;
 }
+// Menu entries that have their own practice page; the others lead to "What we do" on the homepage.
+const PRACTICE_LINKS = { 'International arbitration': 'international-arbitration.html' };
+
 function scriptFixes(s) {
   // Footer firm links: firm section on the homepage, offices to the addresses in the footer
-  return s.replace(/const firmLinks = \['Our firm', 'History since 1946', 'Beirut', 'Paris', 'Washington, D\.C\.'\]\.map\(\(l\) => \(\{ label: l, href: '[^']*' \}\)\);/,
+  s = s.replace(/const firmLinks = \['Our firm', 'History since 1946', 'Beirut', 'Paris', 'Washington, D\.C\.'\]\.map\(\(l\) => \(\{ label: l, href: '[^']*' \}\)\);/,
     "const firmLinks = [['Our firm', 'index.html#firm'], ['History since 1946', 'index.html#firm'], ['Beirut', '#contact'], ['Paris', '#contact'], ['Washington, D.C.', '#contact']].map(([l, h]) => ({ label: l, href: h }));");
+  // Menu entries with their own practice page
+  return s.replace(/\.map\(\(l\) => \(\{ label: l, href: ('[^']*') \}\)\)/g, (m, h) => `.map((l) => ({ label: l, href: (${JSON.stringify(PRACTICE_LINKS)})[l] || ${h} }))`);
 }
 
 // Links between pages use the clean addresses the server provides (/charbel-moarbes, not /charbel-moarbes.html).
