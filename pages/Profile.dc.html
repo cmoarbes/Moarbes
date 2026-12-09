@@ -25,7 +25,7 @@ a{color:#0A0A0A;text-decoration:none}a:hover{opacity:.75}
 <!-- HEADER -->
 <header style="position: relative; z-index: 5; background: #FFFFFF; border-bottom: 1px solid #EAEAEA">
 <div style="max-width: 1400px; margin: 0 auto; padding: 20px clamp(20px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 24px">
-<a href="Option4-Home.dc.html" aria-label="Moarbes LLP — Home" style="display: block; line-height: 1; min-width: 0; flex: 0 1 auto; text-decoration: none"><span style="font-family: 'DM Sans', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 36px); letter-spacing: -0.04em; line-height: 1; color: #0A0A0A; white-space: nowrap">moarbes.</span></a>
+<a href="Option4-Home.dc.html" aria-label="Moarbes LLP — Home" style="display: block; line-height: 1; min-width: 0; flex: 0 1 auto; text-decoration: none"><span style="font-family: 'DM Sans', sans-serif; font-weight: 900; font-size: clamp(30px, 3.8vw, 36px); letter-spacing: -0.04em; line-height: 1; color: #0A0A0A; white-space: nowrap">moarbes<span style="color: #E4402C">.</span></span></a>
 <nav aria-label="Main" class="d-only" style="display: flex; align-items: center; gap: 4px">
 <sc-for list="{{topItems}}" as="t" hint-placeholder-count="6">
 <sc-if value="{{t.isLink}}" hint-placeholder-val="{{ false }}"><a href="{{t.href}}" style="{{t.linkStyle}}">{{t.label}}</a></sc-if><sc-if value="{{t.isMenu}}" hint-placeholder-val="{{ true }}"><button aria-expanded="{{t.expanded}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-if>

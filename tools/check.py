@@ -17,7 +17,7 @@ for p,b in pages.items():
         tgt=f or p
         if f and not os.path.exists(D+f): bad.setdefault(p,[]).append((h,t,'missing file'))
         elif a and a!='top' and tgt in ids and a not in ids[tgt]: bad.setdefault(p,[]).append((h,t,'missing anchor'))
-        elif a=='top' and not f and t not in ('moarbes.',): bad.setdefault(p,[]).append((h,t,'placeholder'))
+        elif a=='top' and not f and t.replace(' ', '') not in ('moarbes.',): bad.setdefault(p,[]).append((h,t,'placeholder'))
     for m in re.finditer(r'src="([^"]+)"',b):
         if not m.group(1).startswith(('http','data:')) and not os.path.exists(D+m.group(1)): bad.setdefault(p,[]).append((m.group(1),'img','missing image'))
 for p,v in sorted(bad.items()):
